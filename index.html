@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Fitness Diet Pane</title>
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+
+  <!-- Ambient Glowing Particle Canvas Background -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Sleek Custom Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Notification Audio Popup Overlay -->
+  <div id="reminderModal" class="reminder-modal hidden-modal">
+    <div class="reminder-modal-content glass-panel">
+      <div class="reminder-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </div>
+      <h3 class="reminder-modal-title">Reminder Alert!</h3>
+      <p id="reminderModalTime" class="reminder-modal-time">08:00 AM</p>
+      <p id="reminderModalMsg" class="reminder-modal-message">Drink 500ml Water!</p>
+      <button id="dismissReminderBtn" class="btn btn-primary btn-glow">Dismiss Alert</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- =================================================================== -->
+    <!-- STEP 1: MINIMALIST ENTRY PORTAL                                    -->
+    <!-- =================================================================== -->
+    <section id="entryStep" class="step-view active-step">
+      <div class="entry-card-wrapper">
+        <div class="entry-card glass-panel">
+          <div class="brand-badge">
+            <span class="neon-dot"></span> Digital Fitness Suite
+          </div>
+          
+          <div class="entry-header">
+            <h1 class="entry-title">Welcome to <span class="gradient-text">Diet Pane</span></h1>
+            <p class="entry-subtitle">Enter your name to launch your personalized health, macro, & nutrition dashboard.</p>
+          </div>
+
+          <form id="entryForm" class="entry-form" autocomplete="off">
+            <div class="input-group">
+              <label for="userNameInput" class="input-label">Enter your Name</label>
+              <div class="input-field-wrapper">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input 
+                  type="text" 
+                  id="userNameInput" 
+                  class="styled-input" 
+                  placeholder="e.g. Alex Morgan" 
+                  required 
+                  maxlength="30"
+                />
+              </div>
+            </div>
+
+            <button type="submit" id="launchAppBtn" class="btn btn-primary btn-glow btn-full">
+              <span>Launch App</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 2: MAIN DASHBOARD & TABBED NAVIGATION                          -->
+    <!-- =================================================================== -->
+    <section id="dashboardStep" class="step-view hidden-step">
+      
+      <!-- Top Dynamic Header -->
+      <header class="dashboard-header glass-header">
+        <div class="nav-brand">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </div>
+          <span class="logo-text">Digital Fitness <span class="accent-text">Diet Pane</span></span>
+        </div>
+
+        <div class="greeting-box">
+          <div id="greetingIcon" class="greeting-icon">🌅</div>
+          <div class="greeting-text-group">
+            <h2 id="userGreeting" class="greeting-headline">Good Morning, Alex</h2>
+            <p id="currentDateDisplay" class="date-subtext">Loading local time...</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="switchUserBtn" class="btn btn-secondary-sm" title="Change User Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Switch Profile</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tabbed Navigation Bar (Indexes) -->
+      <nav class="tab-navigation glass-panel" aria-label="Main Navigation">
+        <div class="tab-scroll-container">
+          <button class="nav-tab active" data-tab="tab-diet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            <span>Diet &amp; BMI Pane</span>
+          </button>
+
+          <button class="nav-tab" data-tab="tab-hydration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+            <span>Hydration Tracker</span>
+          </button>
+
+          <button class="nav-tab" data-tab="tab-grocery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>Grocery List</span>
+          </button>
+
+          <button class="nav-tab" data-tab="tab-reminders">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Daily Reminders</span>
+          </button>
+
+          <button class="nav-tab" data-tab="tab-assistant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>AI Diet Assistant</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Main Tab Contents Container -->
+      <main class="main-content">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: DIET & BMI PANE                                             -->
+        <!-- =================================================================== -->
+        <div id="tab-diet" class="tab-pane active-pane">
+          <div class="tab-grid grid-diet">
+            
+            <!-- Left Column: Biometric Survey Form -->
+            <div class="grid-card glass-panel">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 8v8M8 12h8"></path>
+                  </svg>
+                  Biometric Parameters
+                </h3>
+                <span class="badge badge-neon">Calculations</span>
+              </div>
+
+              <form id="biometricForm" class="biometric-form">
+                <!-- Age & Gender -->
+                <div class="form-row">
+                  <div class="input-group">
+                    <label for="ageInput" class="input-label">Age (years)</label>
+                    <input type="number" id="ageInput" class="styled-input" placeholder="25" min="12" max="100" value="26" required />
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Biological Sex</label>
+                    <div class="segmented-control">
+                      <input type="radio" name="sexOption" id="sexMale" value="male" checked />
+                      <label for="sexMale">Male</label>
+                      <input type="radio" name="sexOption" id="sexFemale" value="female" />
+                      <label for="sexFemale">Female</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Height & Weight -->
+                <div class="form-row">
+                  <div class="input-group">
+                    <label for="heightInput" class="input-label">Height (cm)</label>
+                    <input type="number" id="heightInput" class="styled-input" placeholder="175" min="100" max="250" value="175" required />
+                  </div>
+                  <div class="input-group">
+                    <label for="weightInput" class="input-label">Weight (kg)</label>
+                    <input type="number" id="weightInput" class="styled-input" placeholder="70" min="30" max="300" step="0.1" value="72" required />
+                  </div>
+                </div>
+
+                <!-- Goal Weight & Target Goal -->
+                <div class="form-row">
+                  <div class="input-group">
+                    <label for="goalWeightInput" class="input-label">Goal Weight (kg)</label>
+                    <input type="number" id="goalWeightInput" class="styled-input" placeholder="68" min="30" max="300" step="0.1" value="68" required />
+                  </div>
+                  <div class="input-group">
+                    <label for="fitnessGoalSelect" class="input-label">Primary Goal</label>
+                    <select id="fitnessGoalSelect" class="styled-select">
+                      <option value="weight_loss" selected>Moderate Fat Loss (-500 kcal)</option>
+                      <option value="aggressive_loss">Accelerated Fat Loss (-750 kcal)</option>
+                      <option value="maintenance">Weight Maintenance (TDEE)</option>
+                      <option value="lean_bulk">Lean Muscle Gain (+350 kcal)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Activity Level -->
+                <div class="input-group">
+                  <label for="activityLevelSelect" class="input-label">Daily Activity Level</label>
+                  <select id="activityLevelSelect" class="styled-select">
+                    <option value="1.2">Sedentary (Desk job, little to no exercise)</option>
+                    <option value="1.375">Lightly Active (1-3 workouts/week)</option>
+                    <option value="1.55" selected>Moderately Active (3-5 workouts/week)</option>
+                    <option value="1.725">Very Active (6-7 intense workouts/week)</option>
+                    <option value="1.9">Extra Active (Physical job & daily heavy training)</option>
+                  </select>
+                </div>
+
+                <button type="submit" id="calculateDietBtn" class="btn btn-accent btn-glow btn-full">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>Calculate Diet &amp; BMI</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right Column: Interactive BMI Gauge & Calorie Targets -->
+            <div class="grid-card glass-panel flex-column">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                  BMI Visual Gauge &amp; Metabolic Pane
+                </h3>
+                <span id="bmiStatusBadge" class="badge badge-emerald">Normal Weight</span>
+              </div>
+
+              <!-- BMI Visual Arc Gauge -->
+              <div class="gauge-container">
+                <svg class="bmi-svg-gauge" viewBox="0 0 200 115">
+                  <!-- Outer Track -->
+                  <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round" />
+                  
+                  <!-- Segments: Underweight (Blue), Normal (Green), Overweight (Amber), Obese (Red) -->
+                  <path class="gauge-seg seg-under" d="M 20 100 A 80 80 0 0 1 48 48" fill="none" stroke="#3b82f6" stroke-width="16" stroke-linecap="round" />
+                  <path class="gauge-seg seg-normal" d="M 48 48 A 80 80 0 0 1 132 35" fill="none" stroke="#10b981" stroke-width="16" />
+                  <path class="gauge-seg seg-over" d="M 132 35 A 80 80 0 0 1 168 62" fill="none" stroke="#f59e0b" stroke-width="16" />
+                  <path class="gauge-seg seg-obese" d="M 168 62 A 80 80 0 0 1 180 100" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round" />
+
+                  <!-- Center Pivot Point -->
+                  <circle cx="100" cy="100" r="7" fill="#0f172a" stroke="#00f2fe" stroke-width="3" />
+                  
+                  <!-- Smooth Rotating Gauge Needle -->
+                  <g id="bmiNeedleGroup" transform="rotate(45 100 100)" style="transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                    <line x1="100" y1="100" x2="30" y2="100" stroke="#00f2fe" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="30" cy="100" r="3" fill="#ffffff" />
+                  </g>
+                </svg>
+
+                <div class="bmi-score-display">
+                  <div class="bmi-value-group">
+                    <span id="bmiValueText" class="bmi-value">23.5</span>
+                    <span class="bmi-unit">kg/m²</span>
+                  </div>
+                  <p id="bmiSubtext" class="bmi-recommendation">Your BMI is within the healthy weight range.</p>
+                </div>
+              </div>
+
+              <!-- BMI Legend -->
+              <div class="bmi-legend">
+                <div class="legend-item"><span class="dot dot-blue"></span> &lt;18.5 Under</div>
+                <div class="legend-item"><span class="dot dot-green"></span> 18.5-24.9 Normal</div>
+                <div class="legend-item"><span class="dot dot-yellow"></span> 25-29.9 Over</div>
+                <div class="legend-item"><span class="dot dot-red"></span> 30+ Obese</div>
+              </div>
+
+              <!-- Key Calorie & Macro Target Cards -->
+              <div class="metric-tiles-grid">
+                <div class="metric-tile">
+                  <span class="tile-label">Basal BMR</span>
+                  <span id="bmrDisplay" class="tile-val">1,680 <small>kcal</small></span>
+                </div>
+                <div class="metric-tile">
+                  <span class="tile-label">Total TDEE</span>
+                  <span id="tdeeDisplay" class="tile-val">2,604 <small>kcal</small></span>
+                </div>
+                <div class="metric-tile tile-highlight">
+                  <span class="tile-label">Target Calories</span>
+                  <span id="targetCalorieDisplay" class="tile-val accent-text">2,104 <small>kcal/day</small></span>
+                </div>
+              </div>
+
+              <!-- Recommended Meal Distribution -->
+              <div class="meal-split-section">
+                <h4 class="subcard-title">Daily Meal Macro Allocation</h4>
+                <div id="mealCardsContainer" class="meal-cards-grid">
+                  <!-- Dynamically populated meals -->
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: HYDRATION TRACKER                                           -->
+        <!-- =================================================================== -->
+        <div id="tab-hydration" class="tab-pane hidden-pane">
+          <div class="tab-grid grid-hydration">
+            
+            <!-- Left: Visual Water Glass & Animation -->
+            <div class="grid-card glass-panel flex-column align-center">
+              <div class="card-header full-width">
+                <h3 class="card-title">
+                  <svg class="title-icon icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                  Visual Water Glass
+                </h3>
+                <span id="hydrationStatusBadge" class="badge badge-neon">50% Hydrated</span>
+              </div>
+
+              <!-- Animated Glass Container -->
+              <div class="water-glass-wrapper">
+                <div class="water-glass">
+                  <!-- Glass sheen reflection -->
+                  <div class="glass-sheen"></div>
+                  <!-- Liquid fill layer -->
+                  <div id="waterLiquid" class="water-liquid" style="height: 50%;">
+                    <div class="wave wave1"></div>
+                    <div class="wave wave2"></div>
+                  </div>
+                  <!-- Numerical Percentage inside glass -->
+                  <div class="glass-percentage-text">
+                    <span id="glassPercentVal">50</span>%
+                  </div>
+                </div>
+              </div>
+
+              <div class="hydration-summary-box">
+                <div class="hydration-stat">
+                  <span class="stat-num" id="consumedWaterVal">1.25</span>
+                  <span class="stat-unit">Liters Consumed</span>
+                </div>
+                <div class="hydration-divider">/</div>
+                <div class="hydration-stat">
+                  <span class="stat-num" id="targetWaterVal">2.38</span>
+                  <span class="stat-unit">Daily Target (L)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Hydration Log Controls & Tracker -->
+            <div class="grid-card glass-panel">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                  Log Hydration Intake
+                </h3>
+                <button id="resetHydrationBtn" class="btn-text-action">Reset Today</button>
+              </div>
+
+              <div class="hydration-info-banner">
+                <p>💡 Target automatically calculated: <strong><span id="weightFormulaNote">72</span> kg × 0.033 = <span id="targetWaterNote">2.38</span> Liters/day</strong> (~<span id="targetGlassesNote">10</span> glasses of 250ml).</p>
+              </div>
+
+              <!-- Quick Log Buttons -->
+              <div class="quick-water-buttons">
+                <button class="btn btn-water-action" data-amount="0.25">
+                  <span class="btn-icon">🥛</span>
+                  <span>+1 Glass (250ml)</span>
+                </button>
+                <button class="btn btn-water-action" data-amount="0.5">
+                  <span class="btn-icon">🍾</span>
+                  <span>+ Bottle (500ml)</span>
+                </button>
+                <button class="btn btn-water-action" data-amount="0.1">
+                  <span class="btn-icon">☕</span>
+                  <span>+ Sip (100ml)</span>
+                </button>
+                <button class="btn btn-water-action btn-danger-outline" data-amount="-0.25">
+                  <span class="btn-icon">↩️</span>
+                  <span>-1 Glass (250ml)</span>
+                </button>
+              </div>
+
+              <!-- Glasses Visual Counter -->
+              <div class="glasses-counter-section">
+                <h4 class="subcard-title">Logged Glasses Counter</h4>
+                <div id="glassesGrid" class="glasses-grid">
+                  <!-- Dynamically rendered glass icons -->
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: GROCERY LIST GENERATOR                                      -->
+        <!-- =================================================================== -->
+        <div id="tab-grocery" class="tab-pane hidden-pane">
+          <div class="tab-grid grid-grocery">
+            
+            <!-- Left: Diet Selector & Grocery Settings -->
+            <div class="grid-card glass-panel">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                  Grocery Generator
+                </h3>
+                <span class="badge badge-purple">Auto-Generated</span>
+              </div>
+
+              <div class="input-group">
+                <label for="dietTypeSelect" class="input-label">Select Diet Blueprint</label>
+                <select id="dietTypeSelect" class="styled-select">
+                  <option value="standard" selected>Standard Balanced Fitness Diet</option>
+                  <option value="keto">Keto / Low Carb High Fat</option>
+                  <option value="vegan">Vegan / Plant-Based Whole Foods</option>
+                  <option value="high_protein">High Protein Muscle Building</option>
+                  <option value="mediterranean">Mediterranean Heart Healthy</option>
+                </select>
+              </div>
+
+              <!-- Add Custom Item Form -->
+              <form id="addGroceryForm" class="add-item-form">
+                <label for="customGroceryInput" class="input-label">Add Custom Item</label>
+                <div class="input-field-wrapper">
+                  <input type="text" id="customGroceryInput" class="styled-input" placeholder="e.g., Chia Seeds or Greek Yogurt" />
+                  <button type="submit" class="btn btn-primary btn-sm">Add Item</button>
+                </div>
+              </form>
+
+              <!-- Progress Summary -->
+              <div class="grocery-summary-card glass-panel">
+                <div class="summary-stat-row">
+                  <span>Items Collected:</span>
+                  <span id="groceryCheckedCount" class="accent-text">0 / 0</span>
+                </div>
+                <div class="progress-track">
+                  <div id="groceryProgressBar" class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="grocery-action-row">
+                <button id="checkAllGroceryBtn" class="btn btn-secondary-sm">Check All</button>
+                <button id="clearCheckedGroceryBtn" class="btn btn-secondary-sm">Clear Checked</button>
+              </div>
+            </div>
+
+            <!-- Right: Dynamic Checklist Display -->
+            <div class="grid-card glass-panel">
+              <div class="card-header">
+                <h3 class="card-title">Smart Grocery Checklist</h3>
+                <span id="dietBadgeLabel" class="badge badge-neon">Standard Balanced</span>
+              </div>
+
+              <div id="groceryChecklistContainer" class="grocery-checklist-container">
+                <!-- Dynamically Populated Checklist Categories -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: DAILY REMINDERS                                              -->
+        <!-- =================================================================== -->
+        <div id="tab-reminders" class="tab-pane hidden-pane">
+          <div class="tab-grid grid-reminders">
+            
+            <!-- Left: Add Reminder Form -->
+            <div class="grid-card glass-panel">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  Set Daily Reminder
+                </h3>
+                <span class="badge badge-neon">Live Scheduler</span>
+              </div>
+
+              <form id="reminderForm" class="reminder-form">
+                <div class="input-group">
+                  <label for="reminderTimeInput" class="input-label">Select Alarm Time</label>
+                  <input type="time" id="reminderTimeInput" class="styled-input" required />
+                </div>
+
+                <div class="input-group">
+                  <label for="reminderMsgInput" class="input-label">Custom Message / Task</label>
+                  <input 
+                    type="text" 
+                    id="reminderMsgInput" 
+                    class="styled-input" 
+                    placeholder="e.g. Drink 500ml Water or Eat Protein Snack" 
+                    required 
+                    maxlength="50"
+                  />
+                </div>
+
+                <div class="preset-reminders-row">
+                  <span class="sub-label">Quick Presets:</span>
+                  <button type="button" class="chip-btn" data-time="08:00" data-msg="💧 Morning Hydration (500ml)">08:00 AM Water</button>
+                  <button type="button" class="chip-btn" data-time="13:00" data-msg="🥗 Lunch & Post-meal walk">01:00 PM Lunch</button>
+                  <button type="button" class="chip-btn" data-time="17:00" data-msg="🏋️ Workout & Protein Shake">05:00 PM Fitness</button>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow btn-full">
+                  <span>Add Scheduled Reminder</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Active Reminders List -->
+            <div class="grid-card glass-panel">
+              <div class="card-header">
+                <h3 class="card-title">Active Alarm Schedule</h3>
+                <span id="activeReminderCount" class="badge badge-emerald">3 Active</span>
+              </div>
+
+              <div id="remindersListContainer" class="reminders-list-container">
+                <!-- Dynamically populated reminder cards -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 5: AI DIET ASSISTANT (CHATBOT)                                  -->
+        <!-- =================================================================== -->
+        <div id="tab-assistant" class="tab-pane hidden-pane">
+          <div class="chatbot-container glass-panel">
+            
+            <!-- Chat Header -->
+            <div class="chat-header">
+              <div class="bot-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2z"></path>
+                  <circle cx="9" cy="12" r="1.5" fill="currentColor"></circle>
+                  <circle cx="15" cy="12" r="1.5" fill="currentColor"></circle>
+                  <path d="M10 16h4"></path>
+                </svg>
+              </div>
+              <div class="bot-info">
+                <h3 class="bot-name">Diet &amp; Calorie AI Assistant</h3>
+                <span class="status-indicator"><span class="status-dot"></span> Instant Macro Breakdown Engine</span>
+              </div>
+            </div>
+
+            <!-- Chat Stream Window -->
+            <div id="chatMessages" class="chat-messages-area">
+              
+              <!-- Initial Welcome Bubble -->
+              <div class="chat-msg msg-bot">
+                <div class="msg-avatar">🤖</div>
+                <div class="msg-bubble">
+                  <p>Welcome! I am your <strong>AI Diet &amp; Nutrition Assistant</strong>.</p>
+                  <p>Ask me any question about calories, macronutrient breakdowns, food items (e.g., <em>"I ate an apple and a pizza"</em> or <em>"High protein snacks"</em>), and I will calculate full nutrition profiles!</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Quick Suggestion Chips -->
+            <div class="chat-chips-scroll">
+              <span class="chips-title">Quick Queries:</span>
+              <button class="chat-chip" data-query="I ate an apple and a pizza">🍏 Apple &amp; Pizza</button>
+              <button class="chat-chip" data-query="200g grilled chicken breast & rice">🥩 Chicken &amp; Rice</button>
+              <button class="chat-chip" data-query="What is a good post-workout meal?">🏋️ Post-Workout Meal</button>
+              <button class="chat-chip" data-query="How much water should I drink daily?">💧 Daily Water Goal</button>
+            </div>
+
+            <!-- Input Box -->
+            <form id="chatForm" class="chat-input-form">
+              <div class="chat-input-wrapper">
+                <input 
+                  type="text" 
+                  id="chatInputField" 
+                  class="chat-input" 
+                  placeholder="Type any food or diet question (e.g. 'I ate an apple and a pizza')..." 
+                  autocomplete="off" 
+                  required 
+                />
+                <button type="submit" id="sendMessageBtn" class="chat-send-btn" title="Send Message">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </main>
+    </section>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
